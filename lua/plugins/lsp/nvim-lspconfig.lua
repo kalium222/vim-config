@@ -11,6 +11,11 @@ local function all_lsp_config()
   vim.lsp.enable('bashls')
   vim.lsp.enable('texlab')
   vim.lsp.enable('rust_analyzer')
+  -- wtf dont know how to use this
+  -- vim.lsp.enable('eslint')
+  vim.lsp.enable('cssls')
+  vim.lsp.enable('html')
+  vim.lsp.enable('jsonls')
 
   -- lua_ls
   vim.lsp.config('lua_ls', {
