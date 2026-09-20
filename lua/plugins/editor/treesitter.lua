@@ -7,6 +7,7 @@ local treesitter_manager = {
     ensure_installed = {
       'cpp',
       'lua',
+      'python',
       'haskell',
       'c_sharp',
       'gdscript',
