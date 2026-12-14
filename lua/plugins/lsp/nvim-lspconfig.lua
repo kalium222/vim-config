@@ -70,10 +70,17 @@ local function all_lsp_config()
             reportUnusedVariable = "warning",
           },
           typeCheckingMode = "off", -- Set type-checking mode to off
-          diagnosticMode = "off",   -- Disable diagnostics entirely
+          diagnosticMode = "workspace",   -- check workspace
         },
       },
     },
+  })
+  vim.lsp.config('ruff', {
+    capabilities = {
+      general = {
+        positionEncodings = { "utf-16" }
+      }
+    }
   })
   vim.lsp.enable('pyright')
   vim.lsp.enable('ruff')
