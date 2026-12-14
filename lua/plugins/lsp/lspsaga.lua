@@ -11,6 +11,9 @@ local lspsaga = {
     code_action = {
       extend_gitsigns = true,
     },
+    outline = {
+      layout = 'float',
+    },
   },
 }
 
