@@ -28,6 +28,7 @@ local mappings = {
   { 'gra',        '<cmd>Lspsaga code_action<CR>',            mode = { 'n', 'x' } },
   { ']d',         '<cmd>Lspsaga diagnostic_jump_next<CR>' },
   { '[d',         '<cmd>Lspsaga diagnostic_jump_prev<CR>' },
+  { '<C-w>d',     '<cmd>Lspsaga show_cursor_diagnostics<CR>' },
   -- Telescope
   { '<Leader>ff', '<cmd>Telescope find_files<CR>' },
   { '<Leader>fg', '<cmd>Telescope live_grep<CR>' },
