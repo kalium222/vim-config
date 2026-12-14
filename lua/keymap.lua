@@ -16,27 +16,19 @@ local default_opts = {
 
 ---@type Mapping[]
 local mappings = {
-  -- windows jump
-  -- { '<Leader>h',  [[<C-w>h | <cmd>wall<CR>]] },
-  -- { '<Leader>j',  [[<C-w>j | <cmd>wall<CR>]] },
-  -- { '<Leader>k',  [[<C-w>k | <cmd>wall<CR>]] },
-  -- { '<Leader>l',  [[<C-w>l | <cmd>wall<CR>]] },
-  -- tab page jump
-  -- { '<Leader>-',  '<cmd>tabp<CR> | <cmd>wall<CR>' },
-  -- { '<Leader>=',  '<cmd>tabn<CR> | <cmd>wall<CR>' },
   -- nvimtree
   { '<Leader>\\', '<cmd>NvimTreeToggle<CR>' },
   { '<Leader>|',  '<cmd>NvimTreeFocus<CR>' },
   -- Lspsaga
-  -- { 'gd',         '<cmd>Lspsaga goto_definition<CR>' },
-  -- { 'gt',         '<cmd>Lspsaga goto_type_definition<CR>' },
-  -- { 'gr',         '<cmd>Lspsaga finder<CR>' },
-  -- { '<Leader>F',  vim.lsp.buf.format },
-  -- { '<Leader>rn', '<cmd>Lspsaga rename<CR>' },
-  -- { 'K',          '<cmd>Lspsaga hover_doc<CR>' },
-  -- { '<Leader>d',  '<cmd>Lspsaga show_line_diagnostics<CR>' },
-  -- { '<Leader>D',  '<cmd>Lspsaga show_buf_diagnostics<CR>' },
-  -- { '<Leader>c',  '<cmd>Lspsaga code_action<CR>' },
+  { 'gd',         '<cmd>Lspsaga goto_definition<CR>' },
+  { 'gt',         '<cmd>Lspsaga goto_type_definition<CR>' },
+  { 'gr',         '<cmd>Lspsaga finder<CR>' },
+  { '<Leader>F',  vim.lsp.buf.format },
+  { '<Leader>rn', '<cmd>Lspsaga rename<CR>' },
+  { 'K',          '<cmd>Lspsaga hover_doc<CR>' },
+  { '<Leader>d',  '<cmd>Lspsaga show_line_diagnostics<CR>' },
+  { '<Leader>D',  '<cmd>Lspsaga show_buf_diagnostics<CR>' },
+  { '<Leader>c',  '<cmd>Lspsaga code_action<CR>' },
   -- Telescope
   { '<Leader>ff', '<cmd>Telescope find_files<CR>' },
   { '<Leader>fg', '<cmd>Telescope live_grep<CR>' },
