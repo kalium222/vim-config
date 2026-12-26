@@ -69,7 +69,7 @@ local function all_lsp_config()
           diagnosticSeverityOverrides = {
             reportUnusedVariable = "warning",
           },
-          typeCheckingMode = "off", -- Set type-checking mode to off
+          typeCheckingMode = "basic", -- Set type-checking mode to off
           diagnosticMode = "workspace",   -- check workspace
         },
       },
