@@ -54,43 +54,9 @@ local function all_lsp_config()
   vim.lsp.enable 'lua_ls'
 
   -- python
-  -- static diagnose with pyright
+  -- static with pyrefly
+  vim.lsp.enable('pyrefly')
   -- other with ruff
-  vim.lsp.config('pyright', {
-    before_init = function(_, config)
-      if not config.root_dir then
-        return
-      end
-
-      for _, prefix in ipairs({ 'venv', '.venv' }) do
-        local python = config.root_dir .. '/' .. prefix .. '/bin/python'
-        if vim.fn.executable(python) == 1 then
-          config.settings = vim.tbl_deep_extend(
-            'force',
-            config.settings or {},
-            { python = { pythonPath = python } }
-          )
-          break
-        end
-      end
-    end,
-    settings = {
-      python = {
-        analysis = {
-          useLibraryCodeForTypes = true,
-          diagnosticSeverityOverrides = {
-            -- disable pyright warning for unused, let ruff do this
-            reportUnusedImport = 'none',
-            reportUnusedVariable = 'none',
-            reportUnusedClass = 'none',
-            reportUnusedFunction = 'none',
-          },
-          typeCheckingMode = "basic",
-          diagnosticMode = "workspace", -- check workspace
-        },
-      },
-    },
-  })
   vim.lsp.config('ruff', {
     capabilities = {
       general = {
@@ -98,7 +64,6 @@ local function all_lsp_config()
       }
     }
   })
-  vim.lsp.enable('pyright')
   vim.lsp.enable('ruff')
 
   -- qmlls
