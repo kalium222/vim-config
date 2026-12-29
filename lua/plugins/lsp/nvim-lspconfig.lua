@@ -57,20 +57,36 @@ local function all_lsp_config()
   -- static diagnose with pyright
   -- other with ruff
   vim.lsp.config('pyright', {
-    capabilities = (function()
-      local capabilities = vim.lsp.protocol.make_client_capabilities()
-      capabilities.textDocument.publishDiagnostics.tagSupport.valueSet = { 2 }
-      return capabilities
-    end)(),
+    before_init = function(_, config)
+      if not config.root_dir then
+        return
+      end
+
+      for _, prefix in ipairs({ 'venv', '.venv' }) do
+        local python = config.root_dir .. '/' .. prefix .. '/bin/python'
+        if vim.fn.executable(python) == 1 then
+          config.settings = vim.tbl_deep_extend(
+            'force',
+            config.settings or {},
+            { python = { pythonPath = python } }
+          )
+          break
+        end
+      end
+    end,
     settings = {
       python = {
         analysis = {
           useLibraryCodeForTypes = true,
           diagnosticSeverityOverrides = {
-            reportUnusedVariable = "warning",
+            -- disable pyright warning for unused, let ruff do this
+            reportUnusedImport = 'none',
+            reportUnusedVariable = 'none',
+            reportUnusedClass = 'none',
+            reportUnusedFunction = 'none',
           },
-          typeCheckingMode = "basic", -- Set type-checking mode to off
-          diagnosticMode = "workspace",   -- check workspace
+          typeCheckingMode = "basic",
+          diagnosticMode = "workspace", -- check workspace
         },
       },
     },
