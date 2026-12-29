@@ -54,13 +54,19 @@ local function all_lsp_config()
   vim.lsp.enable 'lua_ls'
 
   -- python
-  -- static with pyrefly
-  vim.lsp.enable('pyrefly')
+  -- static with ty
+  vim.lsp.enable('ty')
   -- other with ruff
   vim.lsp.config('ruff', {
     capabilities = {
       general = {
         positionEncodings = { "utf-16" }
+      }
+    },
+    init_options = {
+      settings = {
+        -- ignore unuse, let type checker do this
+        lint = { ignore = {"F401", "F841"}}
       }
     }
   })
